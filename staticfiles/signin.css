@@ -1,0 +1,179 @@
+/* Background */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #0cffae, #00c6ff, #6a11cb);
+  background-size: 400% 400%;
+  animation: gradientBG 10s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Gradient animation */
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* Form Box */
+.signin-container {
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+}
+
+.form-box {
+  background: #fff;
+  border-radius: 15px;
+  padding: 30px 25px;
+  box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+.form-box h2 {
+  margin-bottom: 20px;
+  font-size: 28px;
+  font-weight: bold;
+  color: #201f47;
+}
+
+/* Input fields */
+.input-group {
+  display: flex;
+  align-items: center;
+  margin: 15px 0;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 12px;
+  background: #f9f9f9;
+}
+
+.input-group i {
+  margin-right: 10px;
+  color: #201f47;
+}
+
+.input-group input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 15px;
+  background: transparent;
+}
+
+/* Button */
+.btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  background: linear-gradient(90deg, #0cffae, #00c6ff);
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 15px;
+}
+
+.btn:hover {
+  background: linear-gradient(90deg, #00c6ff, #0cffae);
+  transform: scale(1.05);
+}
+
+/* Link */
+.login-link {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.login-link a {
+  color: #00c6ff;
+  text-decoration: none;
+  font-weight: bold;
+}
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+/* ✅ iPad Mini (exactly 768px width) */
+@media (max-width: 768px) {
+  body {
+    padding: 20px;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .signin-container {
+    width: 100%;
+    max-width: 500px;   /* wider than mobile but not too large */
+  }
+
+  .form-box {
+    padding: 35px 30px;
+    border-radius: 12px;
+  }
+
+  .form-box h2 {
+    font-size: 26px;
+  }
+
+  .input-group {
+    padding: 14px;
+    font-size: 16px;
+  }
+
+  .input-group input {
+    font-size: 15px;
+  }
+
+  .btn {
+    font-size: 17px;
+    padding: 12px;
+  }
+}
+
+
+
+
+@media (max-width: 400px) {
+  body {
+    padding: 15px;
+  }
+
+  .signin-container {
+    width: 100%;
+    max-width: 100%; /* use full screen width */
+  }
+
+  .form-box {
+    padding: 20px 15px;
+    border-radius: 10px;
+  }
+
+  .form-box h2 {
+    font-size: 20px;
+  }
+
+  .input-group {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .input-group input {
+    font-size: 13px;
+  }
+
+  .btn {
+    font-size: 15px;
+    padding: 9px;
+    width: 100%; /* button stretches full width on small screens */
+  }
+}

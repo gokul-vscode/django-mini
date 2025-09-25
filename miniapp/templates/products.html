@@ -1,0 +1,31 @@
+{% extends 'index.html' %} 
+{% load static %} 
+{% block productpage %}
+<link rel="stylesheet" href="{% static 'css/product.css' %}" />
+
+<div class="products-container"> <!-- Added container -->
+  <div class="products-grid">
+    {% for product in products %}
+    <div class="product-card">
+      <div class="product-image">
+        <img src="{{ product.product_image}}" alt="{{ product.product_name }}" />
+        <span class="badge new">New</span>
+      </div>
+      <div class="product-info">
+        <h3>{{ product.product_name }}</h3>
+        <div class="rating">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star-half-alt"></i>
+          <i class="far fa-star"></i>
+        </div>
+        <p class="price">₹{{ product.product_price }}</p>
+        <button class="btn">Add to Cart</button>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

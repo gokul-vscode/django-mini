@@ -1,0 +1,133 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Django MiniProject</title>
+    <link rel="stylesheet" href="{%static 'index.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    {% load static %}
+<link rel="icon" href="{% static 'images/title-icon.png' %}" type="image/png">
+
+</head>
+<body>
+  <nav class="navbar">
+    <!-- Logo -->
+    <div class="logo">Velvet Whisk</div>
+
+    <!-- Menu -->
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Products</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+
+    <!-- Search Bar -->
+    <div class="search-box">
+      <input type="text" placeholder="Search...">
+      <button><i class="fas fa-search"></i></button>
+    </div>
+    <div class="mobile-search-icon"><i class="fas fa-search"></i></div>
+
+    <!-- Icons -->
+    <div class="nav-icons">
+      <!-- <a href="#"><i class="fas fa-user"></i></a> -->
+       <div class="user-dropdown">
+        <a href="#"><i class="fas fa-user"></i></a>
+        <div class="dropdown-content">
+          <a href="{% url 'login' %}">Login</a>
+          <a href="{% url 'signin' %}">Sign Up</a>
+          <a href="{% url 'admin:index' %}">Admin</a>
+        </div>
+       </div>
+      <a href="#"><i class="fas fa-heart"></i></a>
+      <a href="#"><i class="fas fa-shopping-cart"></i></a>
+    </div>
+
+    <!-- Mobile Hamburger -->
+    <div class="hamburger"><i class="fas fa-bars"></i></div>
+  </nav>
+
+  
+  {% block productpage %}  {% endblock productpage %}
+    
+  <!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+    
+    <!-- Logo + About -->
+    <div class="footer-col">
+      <h2 class="footer-logo">Velvet Whisk</h2>
+      <p>
+        Building innovative solutions for a better future.  
+        Trusted by thousands of customers worldwide.
+      </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-col">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Products</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Support -->
+    <div class="footer-col">
+      <h3>Support</h3>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Help Center</a></li>
+      </ul>
+    </div>
+
+    <!-- Social -->
+    <div class="footer-col">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://wa.me/916379624525"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.instagram.com/gokul_krish.3/"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="footer-bottom">
+    <p>© 2025 MyCompany. All rights reserved.</p>
+  </div>
+</footer>
+
+  <script>
+    // Toggle Search Bar on Mobile
+    // Select elements
+const searchIcon = document.querySelector(".mobile-search-icon");
+const searchBox = document.querySelector(".search-box");
+const hamburger = document.querySelector(".hamburger");
+const navLinks = document.querySelector(".nav-links");
+
+// Toggle Search Bar
+searchIcon.addEventListener("click", () => {
+  searchBox.classList.toggle("active");
+  navLinks.classList.remove("mobile-active"); // close menu if open
+});
+
+// Toggle Mobile Menu
+hamburger.addEventListener("click", () => {
+  navLinks.classList.toggle("mobile-active");
+  searchBox.classList.remove("active"); // close search if open
+});
+
+  </script>
+</body>
+</html>
